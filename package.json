@@ -1,0 +1,263 @@
+{
+  "name": "project-structure-finder",
+  "displayName": "Project Structure Finder",
+  "description": "Scan your workspace and generate a structured text file with optional file contents, using an interactive sidebar UI with checkboxes.",
+  "version": "1.0.0",
+  "publisher": "project-structure-finder",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "project structure",
+    "file tree",
+    "directory tree",
+    "export",
+    "file contents",
+    "project snapshot"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dummy/project-structure-finder"
+  },
+  "activationEvents": [
+    "onView:projectStructureView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "projectStructureExplorer",
+          "title": "Project Structure",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "projectStructureExplorer": [
+        {
+          "id": "projectStructureView",
+          "name": "Project Structure",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "projectStructure.generate",
+        "title": "Generate Project Structure File",
+        "icon": "$(file-code)",
+        "category": "Project Structure"
+      },
+      {
+        "command": "projectStructure.toggleItem",
+        "title": "Toggle Selection",
+        "icon": "$(check)",
+        "category": "Project Structure"
+      },
+      {
+        "command": "projectStructure.selectAll",
+        "title": "Select All",
+        "icon": "$(check-all)",
+        "category": "Project Structure"
+      },
+      {
+        "command": "projectStructure.deselectAll",
+        "title": "Deselect All",
+        "icon": "$(close-all)",
+        "category": "Project Structure"
+      },
+      {
+        "command": "projectStructure.enableContents",
+        "title": "Include File Contents: OFF (Click to Enable)",
+        "icon": "$(circle-outline)",
+        "category": "Project Structure"
+      },
+      {
+        "command": "projectStructure.disableContents",
+        "title": "Include File Contents: ON (Click to Disable)",
+        "icon": "$(pass-filled)",
+        "category": "Project Structure"
+      },
+      {
+        "command": "projectStructure.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "Project Structure"
+      },
+      {
+        "command": "projectStructure.resetDefaults",
+        "title": "Reset to Defaults",
+        "icon": "$(discard)",
+        "category": "Project Structure"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "projectStructure.enableContents",
+          "when": "view == projectStructureView && !projectStructure:includeContents",
+          "group": "navigation@1"
+        },
+        {
+          "command": "projectStructure.disableContents",
+          "when": "view == projectStructureView && projectStructure:includeContents",
+          "group": "navigation@1"
+        },
+        {
+          "command": "projectStructure.generate",
+          "when": "view == projectStructureView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "projectStructure.resetDefaults",
+          "when": "view == projectStructureView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "projectStructure.refresh",
+          "when": "view == projectStructureView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "projectStructure.selectAll",
+          "when": "view == projectStructureView",
+          "group": "1_selection@1"
+        },
+        {
+          "command": "projectStructure.deselectAll",
+          "when": "view == projectStructureView",
+          "group": "1_selection@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "projectStructure.toggleItem",
+          "when": "view == projectStructureView",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Project Structure Finder",
+      "properties": {
+        "projectStructure.maxFileSize": {
+          "type": "number",
+          "default": 512,
+          "description": "Maximum file size (in KB) to include contents for. Files larger than this will be skipped."
+        },
+        "projectStructure.outputFileName": {
+          "type": "string",
+          "default": "project-structure.txt",
+          "description": "Default output file name for the generated structure file."
+        },
+        "projectStructure.defaultExcludePatterns": {
+          "type": "array",
+          "default": [
+            "node_modules",
+            ".git",
+            ".svn",
+            ".hg",
+            "dist",
+            "build",
+            "out",
+            ".next",
+            ".nuxt",
+            "coverage",
+            ".nyc_output",
+            "venv",
+            ".venv",
+            "env",
+            "__pycache__",
+            ".pytest_cache",
+            ".mypy_cache",
+            "logs",
+            ".DS_Store",
+            "Thumbs.db",
+            ".idea",
+            ".vs",
+            ".gradle",
+            "target",
+            "bin",
+            "obj",
+            ".cache",
+            ".parcel-cache",
+            ".turbo",
+            ".vercel",
+            ".output"
+          ],
+          "description": "Folder names to exclude by default."
+        },
+        "projectStructure.defaultExcludeFilePatterns": {
+          "type": "array",
+          "default": [
+            "*.log",
+            "*.lock",
+            ".env",
+            ".env.*",
+            ".gitignore",
+            ".gitattributes",
+            "package-lock.json",
+            "yarn.lock",
+            "pnpm-lock.yaml",
+            "*.min.js",
+            "*.min.css",
+            "*.map",
+            "*.pyc",
+            "*.pyo",
+            "*.class",
+            "*.o",
+            "*.obj",
+            "*.exe",
+            "*.dll",
+            "*.so",
+            "*.dylib",
+            "*.png",
+            "*.jpg",
+            "*.jpeg",
+            "*.gif",
+            "*.ico",
+            "*.svg",
+            "*.bmp",
+            "*.webp",
+            "*.mp3",
+            "*.mp4",
+            "*.wav",
+            "*.avi",
+            "*.mov",
+            "*.pdf",
+            "*.zip",
+            "*.tar",
+            "*.gz",
+            "*.rar",
+            "*.7z",
+            "*.woff",
+            "*.woff2",
+            "*.ttf",
+            "*.eot"
+          ],
+          "description": "File patterns (glob) to exclude by default."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
